@@ -1,0 +1,344 @@
+/* base */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:0;background:#08090B;color:#F2F2F0;font-family:"Vazirmatn",Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+
+/* hide the scroll bar, keep scrolling */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* KRYVON Automotive — design system */
+.kryvon{
+  --black:#08090B; --graphite:#17191D; --red:#C8102E;
+  --silver:#B9BDC4; --white:#F2F2F0;
+  --font-fa:"Vazirmatn",Tahoma,sans-serif;
+  --font-en:"Space Grotesk","Segoe UI",sans-serif;
+  --line:rgba(185,189,196,.14);
+  --max:1240px;
+  background:var(--black); color:var(--white);
+  font-family:var(--font-fa);
+  direction:rtl; text-align:right;
+  line-height:1.9; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.kryvon *,.kryvon *::before,.kryvon *::after{box-sizing:border-box}
+.kryvon img{display:block;max-width:100%;height:auto}
+.kryvon p{margin:0 0 1em}
+.kryvon h1,.kryvon h2,.kryvon h3{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.kryvon a{color:inherit;text-decoration:none}
+.kryvon :where(a,button,[tabindex]):focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.kryvon .en{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate;letter-spacing:.12em}
+
+/* ———- layout ———- */
+.kryvon .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(18px,4.5vw,56px)}
+.kryvon .section{padding-block:clamp(64px,8vw,132px);position:relative}
+.kryvon .section[id]{scroll-margin-top:88px}
+.kryvon .section--tight{padding-block:clamp(44px,5vw,84px)}
+.kryvon .section--airy{padding-block:clamp(84px,10vw,168px)}
+/* side rail head: keeps some sections from looking the same */
+.kryvon .sec-head{display:grid;align-content:start}
+.kryvon .section--rail .sec-head{
+  grid-template-columns:minmax(130px,210px) minmax(0,1fr);
+  column-gap:clamp(18px,4vw,56px);row-gap:18px;align-items:start;
+}
+.kryvon .section--rail .sec-head .eyebrow{grid-column:1;margin:0;padding-top:12px;letter-spacing:.24em}
+.kryvon .section--rail .sec-head h2{grid-column:2}
+.kryvon .section--rail .sec-head .lead{grid-column:2;margin-top:0}
+.kryvon .section--xl .sec-head h2{font-size:clamp(30px,5.2vw,62px)}
+.kryvon .eyebrow{
+  font-family:var(--font-en);direction:ltr;text-align:right;
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--red);margin:0 0 18px;display:flex;align-items:center;gap:12px;
+}
+.kryvon .eyebrow::before{content:"";width:34px;height:1px;background:var(--red);display:inline-block}
+.kryvon h2{font-size:clamp(26px,4.2vw,46px)}
+.kryvon .lead{color:var(--silver);font-size:clamp(15px,1.6vw,18px);max-width:62ch;font-weight:300;margin-top:20px}
+
+/* ———- skip link ———- */
+.kryvon .skip{
+  position:fixed;top:10px;inset-inline-start:10px;z-index:320;
+  background:var(--white);color:var(--black);
+  padding:10px 18px;font-size:13px;font-weight:700;
+  transform:translateY(-180%);transition:transform .2s ease;
+}
+.kryvon .skip:focus{transform:none}
+
+/* ———- header ———- */
+.kryvon .site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(8,9,11,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.kryvon .header-in{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  height:72px;max-width:var(--max);margin-inline:auto;
+  padding-inline:clamp(18px,4.5vw,56px);
+}
+.kryvon .brand{display:flex;align-items:center;gap:12px}
+.kryvon .brand-mark{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid var(--red);color:var(--red);
+  font-family:var(--font-en);font-weight:700;font-size:16px;
+  transform:skewX(-8deg);
+}
+.kryvon .brand-mark span{transform:skewX(8deg)}
+.kryvon .brand-text{font-family:var(--font-en);direction:ltr;line-height:1.1}
+.kryvon .brand-text b{display:block;font-size:14px;letter-spacing:.3em;font-weight:700}
+.kryvon .brand-text small{display:block;font-size:9px;letter-spacing:.3em;color:var(--silver);opacity:.7}
+
+.kryvon .nav{display:flex;align-items:center;gap:clamp(10px,1.6vw,26px)}
+.kryvon .nav a{
+  position:relative;font-size:13px;font-weight:500;color:var(--silver);
+  padding-block:6px;transition:color .25s ease;white-space:nowrap;
+}
+.kryvon .nav a::after{
+  content:"";position:absolute;inset-inline:0;bottom:0;height:1px;
+  background:var(--red);transform:scaleX(0);transform-origin:right;
+  transition:transform .3s ease;
+}
+.kryvon .nav a:hover,.kryvon .nav a.is-active{color:var(--white)}
+.kryvon .nav a:hover::after,.kryvon .nav a.is-active::after{transform:scaleX(1)}
+.kryvon .nav-toggle{
+  display:none;background:none;border:1px solid var(--line);color:var(--white);
+  width:42px;height:38px;cursor:pointer;padding:0;
+}
+.kryvon .nav-toggle i{display:block;width:18px;height:1px;background:currentColor;margin:4px auto;transition:transform .25s ease,opacity .2s ease}
+.kryvon .nav-toggle.is-open i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.kryvon .nav-toggle.is-open i:nth-child(2){opacity:0}
+.kryvon .nav-toggle.is-open i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ———- hero ———- */
+.kryvon .hero{
+  position:relative;min-height:calc(100svh - 72px);
+  display:flex;align-items:flex-end;
+  padding-bottom:clamp(56px,8vw,110px);
+  overflow:hidden;
+}
+.kryvon .hero__media{position:absolute;inset:0;z-index:0}
+.kryvon .hero__media img{width:100%;height:100%;object-fit:cover;object-position:center}
+.kryvon .hero__media::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,var(--black) 4%,rgba(8,9,11,.85) 30%,rgba(8,9,11,.25) 70%,rgba(8,9,11,.65) 100%);
+}
+.kryvon .hero__inner{position:relative;z-index:1;width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(18px,4.5vw,56px)}
+.kryvon .hero h1{
+  font-family:var(--font-en);direction:ltr;text-align:right;
+  font-size:clamp(46px,11vw,120px);font-weight:700;letter-spacing:-.02em;
+  line-height:.92;margin:0;
+}
+.kryvon .hero h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(242,242,240,.5);font-size:.52em;letter-spacing:.04em}
+.kryvon .hero__tagline{
+  font-size:clamp(20px,3vw,32px);font-weight:500;margin:22px 0 6px;
+  display:flex;align-items:center;gap:14px;
+}
+.kryvon .hero__tagline::before{content:"";width:44px;height:2px;background:var(--red);display:inline-block}
+.kryvon .hero__slogan{
+  font-family:var(--font-en);direction:ltr;text-align:right;
+  font-size:12px;letter-spacing:.42em;color:var(--red);margin:0 0 26px;
+}
+.kryvon .hero__desc{color:var(--silver);max-width:48ch;font-weight:300;font-size:clamp(14px,1.5vw,17px)}
+.kryvon .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.kryvon .btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;font-size:14px;font-weight:700;
+  background:var(--red);color:#fff;border:1px solid var(--red);
+  transition:background .25s ease,color .25s ease,transform .25s ease;
+}
+.kryvon .btn:hover{background:#a10d26;transform:translateY(-2px)}
+.kryvon .btn--ghost{background:transparent;color:var(--white);border-color:rgba(242,242,240,.28)}
+.kryvon .btn--ghost:hover{background:rgba(242,242,240,.07);border-color:var(--white)}
+.kryvon .btn .arrow{font-family:var(--font-en);direction:ltr}
+
+/* ———- ticker ———- */
+.kryvon .ticker{border-block:1px solid var(--line);background:var(--graphite);overflow:hidden}
+.kryvon .ticker__track{display:flex;gap:56px;padding-block:16px;width:max-content;animation:kryvon-marquee 32s linear infinite}
+.kryvon .ticker span{
+  font-family:var(--font-en);direction:ltr;font-size:11px;letter-spacing:.4em;
+  color:var(--silver);opacity:.75;white-space:nowrap;display:flex;align-items:center;gap:56px;
+}
+.kryvon .ticker span::after{content:"";width:4px;height:4px;background:var(--red);border-radius:50%}
+@keyframes kryvon-marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ———- intro ———- */
+.kryvon .intro{background:var(--black)}
+.kryvon .intro__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:center;margin-top:44px}
+.kryvon .intro__text p{color:var(--silver);font-weight:300}
+.kryvon .intro__quote{
+  border-inline-start:2px solid var(--red);padding-inline-start:22px;
+  margin-top:32px;font-size:clamp(16px,2vw,21px);font-weight:500;color:var(--white);line-height:1.7;
+}
+.kryvon .intro__media{position:relative}
+.kryvon .intro__media img{width:100%;filter:contrast(1.05) saturate(1.05)}
+.kryvon .intro__media::after{
+  content:"KRYVON S1";position:absolute;bottom:-1px;inset-inline-start:0;
+  background:var(--red);color:#fff;padding:8px 18px;
+  font-family:var(--font-en);font-size:11px;letter-spacing:.3em;direction:ltr;
+}
+
+/* ———- feature rows ———- */
+.kryvon .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,68px);align-items:start;margin-top:48px}
+.kryvon .split--reverse{grid-template-columns:1.1fr .9fr}
+.kryvon .figure{position:relative;overflow:hidden;background:var(--graphite)}
+.kryvon .figure img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.kryvon .figure:hover img{transform:scale(1.03)}
+.kryvon .figure--tall img{aspect-ratio:4/5;object-fit:cover}
+.kryvon .features{display:grid;gap:0;margin-top:10px}
+.kryvon .feature{padding-block:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:16px}
+.kryvon .feature:last-child{border-bottom:1px solid var(--line)}
+.kryvon .feature b{font-family:var(--font-en);direction:ltr;color:var(--red);font-size:12px;letter-spacing:.16em;padding-top:5px}
+.kryvon .feature h3{font-size:clamp(15px,1.7vw,18px);margin-bottom:6px}
+.kryvon .feature p{color:var(--silver);font-size:14px;font-weight:300;margin:0}
+
+/* ———- interior ———- */
+.kryvon .interior{background:linear-gradient(180deg,var(--black),#0d0f12 60%,var(--black))}
+.kryvon .interior__gallery{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:44px}
+.kryvon .interior__gallery img{width:100%;height:100%;object-fit:cover}
+.kryvon .interior__gallery > div{overflow:hidden;background:var(--graphite)}
+.kryvon .interior__gallery .tall{grid-row:span 2}
+
+/* ———- editorial / engineering ———- */
+.kryvon .engineering{background:var(--graphite)}
+.kryvon .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,34px);margin-top:48px}
+.kryvon .card{border-top:2px solid var(--red);padding-top:22px}
+.kryvon .card h3{font-size:clamp(16px,1.8vw,20px);margin-bottom:12px}
+.kryvon .card p{color:var(--silver);font-size:14px;font-weight:300;margin:0}
+.kryvon .note{
+  margin-top:44px;border:1px solid var(--line);padding:20px 24px;
+  color:var(--silver);font-size:13px;line-height:1.9;background:rgba(8,9,11,.4);
+}
+.kryvon .note b{color:var(--white);font-weight:700}
+
+/* ———- performance ———- */
+.kryvon .performance{
+  position:relative;display:grid;place-items:center;text-align:center;
+  min-height:70svh;padding-block:clamp(70px,10vw,140px);overflow:hidden;
+}
+.kryvon .performance__bg{position:absolute;inset:0}
+.kryvon .performance__bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.kryvon .performance__bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(rgba(8,9,11,.78),rgba(8,9,11,.92));
+}
+.kryvon .performance__in{position:relative;z-index:1;max-width:900px;padding-inline:clamp(18px,5vw,40px)}
+.kryvon .performance h2{font-size:clamp(28px,5.4vw,60px);line-height:1.2}
+.kryvon .performance .slogan{
+  font-family:var(--font-en);direction:ltr;margin-top:26px;
+  font-size:clamp(13px,2vw,18px);letter-spacing:.5em;color:var(--red);
+}
+.kryvon .performance p{color:var(--silver);max-width:56ch;margin:24px auto 0;font-weight:300}
+
+/* ———- gallery ———- */
+.kryvon .gallery{background:var(--black)}
+.kryvon .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.kryvon .grid figure{position:relative;margin:0;overflow:hidden;cursor:zoom-in;background:var(--graphite)}
+.kryvon .grid figure:first-child{grid-column:span 2}
+.kryvon .grid img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .7s ease,filter .4s ease}
+.kryvon .grid figure:first-child img{aspect-ratio:21/9}
+.kryvon .grid figure:hover img{transform:scale(1.04);filter:brightness(.85)}
+.kryvon .grid figcaption{
+  position:absolute;inset-inline:0;bottom:0;padding:14px 18px;font-size:12px;
+  color:var(--white);background:linear-gradient(to top,rgba(8,9,11,.9),transparent);
+}
+
+/* ———- philosophy ———- */
+.kryvon .philosophy{text-align:center;background:linear-gradient(180deg,var(--black),var(--graphite))}
+.kryvon .philosophy h2{max-width:22ch;margin-inline:auto}
+.kryvon .philosophy p{color:var(--silver);max-width:60ch;margin:24px auto 0;font-weight:300}
+.kryvon .philosophy .big-slogan{
+  font-family:var(--font-en);direction:ltr;
+  font-size:clamp(22px,5vw,52px);font-weight:700;letter-spacing:.14em;
+  margin-top:44px;color:var(--white);
+}
+.kryvon .philosophy .big-slogan span{color:var(--red)}
+.kryvon .philosophy .fa-slogan{color:var(--silver);letter-spacing:.2em;font-size:13px;margin-top:10px}
+
+/* ———- contact ———- */
+.kryvon .contact{background:var(--graphite);border-top:1px solid var(--line)}
+.kryvon .contact__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:40px;align-items:start}
+@media (max-width:760px){
+  .kryvon .section--rail .sec-head{grid-template-columns:1fr;row-gap:0}
+  .kryvon .section--rail .sec-head .eyebrow,
+  .kryvon .section--rail .sec-head h2,
+  .kryvon .section--rail .sec-head .lead{grid-column:1}
+  .kryvon .section--rail .sec-head .eyebrow{padding-top:0;margin:0 0 18px}
+}
+.kryvon .contact__mail{display:grid;gap:12px;align-content:start;padding-block:20px;border-block:1px solid var(--line)}
+.kryvon .contact__label{font-size:12px;letter-spacing:.12em;color:var(--silver);font-weight:300}
+.kryvon .contact__address{
+  font-family:var(--font-en);direction:ltr;unicode-bidi:isolate;text-align:left;
+  font-size:clamp(17px,2.6vw,28px);font-weight:500;letter-spacing:-.01em;
+  color:var(--white);border-bottom:1px solid rgba(200,16,46,.55);padding-bottom:8px;
+  width:fit-content;max-width:100%;overflow-wrap:anywhere;
+  transition:color .25s ease,border-color .25s ease;
+}
+.kryvon .contact__address:hover{color:var(--red);border-color:var(--red)}
+.kryvon .contact__note{color:var(--silver);font-size:13px;font-weight:300;max-width:46ch;margin:0 0 22px}
+
+/* ———- footer ———- */
+.kryvon .site-footer{background:var(--black);border-top:1px solid var(--line);padding-block:clamp(44px,6vw,72px) 28px}
+.kryvon .footer__top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,56px)}
+.kryvon .site-footer .slogan{font-family:var(--font-en);direction:ltr;font-size:11px;letter-spacing:.42em;color:var(--red);margin-top:16px}
+.kryvon .site-footer h4{font-size:12px;letter-spacing:.22em;color:var(--silver);margin:0 0 16px;font-weight:500}
+.kryvon .footer__links{display:grid;gap:10px}
+.kryvon .footer__links a{font-size:13px;color:var(--silver);transition:color .2s ease}
+.kryvon .footer__links a:hover{color:var(--red)}
+.kryvon .footer__bottom{
+  margin-top:clamp(32px,5vw,56px);padding-top:22px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  font-size:11px;color:var(--silver);opacity:.75;
+}
+.kryvon .footer__bottom .en{letter-spacing:.2em}
+
+/* ———- lightbox ———- */
+.kryvon .lb{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(4,4,5,.95);padding:clamp(16px,4vw,60px);
+  align-items:center;justify-content:center;
+}
+.kryvon .lb.is-open{display:flex}
+.kryvon .lb img{max-width:100%;max-height:100%;object-fit:contain}
+.kryvon .lb-close{
+  position:absolute;top:18px;inset-inline-end:18px;
+  background:none;border:1px solid var(--line);color:#fff;
+  width:42px;height:42px;font-size:20px;cursor:pointer;line-height:1;
+}
+body{overflow-x:hidden}
+
+/* reveal is handled in motion.css only */
+
+/* ———- responsive ———- */
+@media (max-width:1024px){
+  .kryvon .nav{
+    position:absolute;top:100%;inset-inline:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(8,9,11,.98);border-bottom:1px solid var(--line);
+    padding:8px 0;display:none;
+  }
+  .kryvon .nav.is-open{display:flex}
+  .kryvon .nav a{padding:14px clamp(18px,4.5vw,56px);font-size:14px;border-bottom:1px solid rgba(185,189,196,.06)}
+  .kryvon .nav a::after{display:none}
+  .kryvon .nav-toggle{display:block}
+  .kryvon .intro__grid,.kryvon .split,.kryvon .split--reverse,.kryvon .contact__grid{grid-template-columns:1fr}
+  .kryvon .cards{grid-template-columns:1fr 1fr}
+  .kryvon .footer__top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .kryvon{font-size:15px;line-height:1.85}
+  .kryvon .hero{min-height:calc(100svh - 72px);align-items:flex-end}
+  .kryvon .hero__desc{font-size:14px}
+  .kryvon .btn{padding:13px 22px;font-size:13px;flex:1 1 auto;justify-content:center}
+  .kryvon .cards{grid-template-columns:1fr}
+  .kryvon .grid{grid-template-columns:1fr}
+  .kryvon .grid figure:first-child{grid-column:span 1}
+  .kryvon .interior__gallery{grid-template-columns:1fr}
+  .kryvon .interior__gallery .tall{grid-row:auto}
+  .kryvon .footer__top{grid-template-columns:1fr}
+  .kryvon .feature{grid-template-columns:34px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .kryvon *{animation:none!important;transition:none!important}
+}
